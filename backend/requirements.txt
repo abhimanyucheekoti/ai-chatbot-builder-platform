@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+celery
+redis
+pydantic-settings
+motor
+beanie
+python-jose[cryptography]
+passlib[bcrypt]
+httpx

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Integration Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .step {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9fafb;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        .step h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Chatbot Integration Guide</h1>
+        <p>Follow these steps to integrate the chatbot with your website and HubSpot.</p>
+
+        <div class="step">
+            <h3>Step 1: Connect HubSpot Integration</h3>
+            <ol>
+                <li>Log in to your chatbot dashboard</li>
+            <li>Go to your bot → Integrations</li>
+            <li>Click "Connect" on HubSpot</li>
+            <li>Enter your HubSpot Private App Access Token</li>
+            <li>Click "Connect"</li>
+            </ol>
+            <p><strong>How to get HubSpot Access Token:</strong></p>
+            <ol>
+                <li>Go to HubSpot → Settings → Integrations → Private Apps</li>
+                <li>Create a new Private App</li>
+                <li>Grant permissions: <code>crm.objects.contacts.write</code>, <code>crm.objects.contacts.read</code></li>
+                <li>Copy the Access Token</li>
+                <li>Paste it in the chatbot integration form</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Get Your Bot ID</h3>
+            <ol>
+                <li>In your dashboard, go to "Bots"</li>
+                <li>Click on the bot you want to embed</li>
+                <li>Copy the Bot ID from the URL (e.g., <code>/dashboard/bots/YOUR_BOT_ID/chat</code>)</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Add Chatbot to Your Website</h3>
+            <p>Add this script tag before the closing <code>&lt;/body&gt;</code> tag of your HTML:</p>
+            <div class="code-block">
+&lt;script 
+  src="http://localhost:3000/widget.js" 
+  data-bot-id="YOUR_BOT_ID"
+  data-position="bottom-right"
+  data-color="#667eea"
+  data-api-url="http://localhost:8000"
+&gt;&lt;/script&gt;
+            </div>
+            
+            <p><strong>Configuration Options:</strong></p>
+            <ul>
+                <li><code>data-bot-id</code>: Your bot's ID (required)</li>
+                <li><code>data-position</code>: Widget position - "bottom-right", "bottom-left", "top-right", "top-left" (default: "bottom-right")</li>
+                <li><code>data-color</code>: Primary color for the widget (default: "#667eea")</li>
+                <li><code>data-api-url</code>: Backend API URL (default: "http://localhost:8000")</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 4: Production Setup</h3>
+            <p>For production, update the URLs:</p>
+            <div class="code-block">
+&lt;script 
+  src="https://your-domain.com/widget.js" 
+  data-bot-id="YOUR_BOT_ID"
+  data-api-url="https://api.your-domain.com"
+&gt;&lt;/script&gt;
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 5: Test the Integration</h3>
+            <ol>
+                <li>Open your website</li>
+                <li>Click the chatbot icon in the bottom-right corner</li>
+                <li>Send a test message</li>
+                <li>Check HubSpot to verify the contact was created (if email was detected)</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>How It Works</h3>
+            <ul>
+                <li><strong>Automatic Lead Capture:</strong> When a user provides their email in the chat, it's automatically created as a contact in HubSpot</li>
+                <li><strong>Session Tracking:</strong> Each visitor gets a unique session ID stored in their browser</li>
+                <li><strong>Knowledge Base:</strong> The bot uses your uploaded knowledge (PDFs, URLs, text) to answer questions</li>
+                <li><strong>Strict Training:</strong> The bot only answers based on your system prompt and knowledge base</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Advanced: Custom Integration</h3>
+            <p>You can also use the API directly:</p>
+            <div class="code-block">
+// JavaScript example
+async function sendMessage(botId, message, sessionId) {
+  const response = await fetch('http://localhost:8000/public/chat', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      bot_id: botId,
+      message: message,
+      session_id: sessionId
+    })
+  });
+  const data = await response.json();
+  return data.reply;
+}
+            </div>
+        </div>
+    </div>
+
+    <!-- Example: Embed the chatbot widget -->
+    <!-- Replace YOUR_BOT_ID with your actual bot ID -->
+    <script 
+      src="/widget.js" 
+      data-bot-id="YOUR_BOT_ID"
+      data-position="bottom-right"
+      data-color="#667eea"
+      data-api-url="http://localhost:8000"
+    ></script>
+</body>
+</html>
